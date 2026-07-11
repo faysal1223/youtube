@@ -30,7 +30,7 @@
             border-radius: 8px;
         }
         .container {
-            max-width: 1000px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
@@ -47,11 +47,6 @@
             justify-content: space-between;
             gap: 12px;
             box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-            transition: border-color 0.4s;
-        }
-        .top-countdown.expired {
-            border-color: #f87171;
-            background: #1a1418;
         }
         .top-countdown .label {
             color: #9aa8b9;
@@ -61,12 +56,8 @@
             gap: 8px;
         }
         .top-countdown .label span {
-            color: #f5a623;
-            font-weight: 600;
-            transition: color 0.4s;
-        }
-        .top-countdown.expired .label span {
             color: #f87171;
+            font-weight: 600;
         }
         .top-countdown .timer-wrap {
             display: flex;
@@ -77,46 +68,29 @@
             font-family: 'Courier New', monospace;
             font-weight: 700;
             font-size: 1.6rem;
-            color: #f5a623;
-            background: rgba(245, 166, 35, 0.08);
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.08);
             padding: 4px 18px;
             border-radius: 40px;
-            border: 1px solid rgba(245, 166, 35, 0.2);
+            border: 1px solid rgba(248, 113, 113, 0.2);
             letter-spacing: 2px;
             min-width: 130px;
             text-align: center;
-            transition: all 0.4s;
         }
         .top-countdown .countdown-timer.expired {
             color: #f87171;
-            border-color: rgba(248, 113, 113, 0.3);
+            border-color: rgba(248, 113, 113, 0.2);
             background: rgba(248, 113, 113, 0.08);
-            animation: pulse 2s ease-in-out infinite;
-        }
-        @keyframes pulse {
-            0%,
-            100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.6;
-            }
         }
         .top-countdown .offer-tag {
-            background: rgba(76, 223, 139, 0.12);
-            color: #4cdf8b;
+            background: rgba(248, 113, 113, 0.12);
+            color: #f87171;
             font-size: 0.75rem;
             font-weight: 600;
             padding: 4px 16px;
             border-radius: 30px;
-            border: 1px solid rgba(76, 223, 139, 0.15);
+            border: 1px solid rgba(248, 113, 113, 0.15);
             white-space: nowrap;
-            transition: all 0.4s;
-        }
-        .top-countdown.expired .offer-tag {
-            background: rgba(248, 113, 113, 0.12);
-            color: #f87171;
-            border-color: rgba(248, 113, 113, 0.15);
         }
         @media (max-width: 600px) {
             .top-countdown {
@@ -136,22 +110,17 @@
             }
         }
 
-        /* ===== NEXT COURSE SECTION ===== */
+        /* ===== NEXT COURSE WAITING SECTION ===== */
         .next-course-section {
             background: linear-gradient(145deg, #141a22, #0f141c);
-            border-radius: 20px;
-            padding: 32px 28px;
+            border-radius: 18px;
+            padding: 28px 24px 32px;
             border: 1px solid #2a323e;
-            margin: 30px 0 20px;
+            margin: -8px 0 30px;
             text-align: center;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
             position: relative;
             overflow: hidden;
-            display: none;
-        }
-        .next-course-section.visible {
-            display: block;
-            animation: fadeUp 0.8s ease;
         }
         .next-course-section::before {
             content: '';
@@ -160,137 +129,133 @@
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle at 30% 40%, rgba(245, 166, 35, 0.04), transparent 60%);
+            background: radial-gradient(circle at 30% 50%, rgba(245, 166, 35, 0.04), transparent 70%);
             pointer-events: none;
         }
         .next-course-section .icon-big {
-            font-size: 3.6rem;
+            font-size: 3rem;
             display: block;
-            margin-bottom: 12px;
+            margin-bottom: 6px;
         }
         .next-course-section h2 {
-            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-size: clamp(1.3rem, 2.8vw, 1.9rem);
             font-weight: 800;
+            color: #f0f4fa;
+            margin-bottom: 8px;
+            position: relative;
+        }
+        .next-course-section h2 span {
             background: linear-gradient(135deg, #f5a623, #f7c948);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 8px;
-            position: relative;
         }
-        .next-course-section .sub-heading {
+        .next-course-section .sub-text {
             color: #9aa8b9;
-            font-size: 1.05rem;
-            max-width: 500px;
+            font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+            max-width: 520px;
             margin: 0 auto 16px;
-            line-height: 1.6;
+            line-height: 1.7;
             position: relative;
         }
-        .next-course-section .features-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            max-width: 480px;
-            margin: 16px auto 22px;
-            text-align: left;
-            position: relative;
+        .next-course-section .sub-text strong {
+            color: #f5a623;
         }
-        .next-course-section .features-grid .item {
-            display: flex;
+        .next-course-section .wait-badge {
+            display: inline-flex;
             align-items: center;
-            gap: 10px;
-            background: rgba(255, 255, 255, 0.03);
-            padding: 10px 14px;
-            border-radius: 12px;
-            border: 1px solid #1a212b;
-            font-size: 0.9rem;
-            color: #bcc8d6;
+            gap: 8px;
+            background: rgba(245, 166, 35, 0.08);
+            border: 1px solid rgba(245, 166, 35, 0.15);
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #f5a623;
+            font-weight: 500;
+            position: relative;
+            margin-bottom: 10px;
         }
-        .next-course-section .features-grid .item span {
-            font-size: 1.2rem;
+        .next-course-section .wait-badge .pulse {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #f5a623;
+            animation: pulse-dot 1.6s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.3;
+                transform: scale(0.6);
+            }
         }
         .next-course-section .notify-btn {
             background: #f5a623;
             color: #0b0d11;
             border: none;
-            padding: 14px 40px;
+            padding: 12px 32px;
             border-radius: 60px;
             font-weight: 700;
             font-size: 1rem;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.3s ease;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            margin-top: 8px;
             position: relative;
         }
         .next-course-section .notify-btn:hover {
             background: #f7b93b;
             transform: scale(1.04);
-            box-shadow: 0 8px 32px rgba(245, 166, 35, 0.3);
+            box-shadow: 0 8px 32px rgba(245, 166, 35, 0.25);
         }
         .next-course-section .notify-btn:active {
-            transform: scale(0.96);
+            transform: scale(0.97);
         }
-        .next-course-section .notify-btn .badge {
-            background: rgba(11, 13, 17, 0.2);
-            padding: 2px 12px;
-            border-radius: 30px;
-            font-size: 0.65rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .next-course-section .notify-btn .bell {
+            font-size: 1.1rem;
         }
-        .next-course-section .coming-badge {
-            display: inline-block;
-            background: rgba(245, 166, 35, 0.12);
-            color: #f5a623;
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 4px 18px;
-            border-radius: 30px;
-            border: 1px solid rgba(245, 166, 35, 0.15);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
+        .next-course-section .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin: 16px 0 8px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
             position: relative;
         }
-        .next-course-section .coming-badge .dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            background: #4cdf8b;
-            border-radius: 50%;
-            margin-right: 6px;
-            animation: blink 1.2s ease-in-out infinite;
+        .next-course-section .feature-grid .item {
+            background: #0c1017;
+            border-radius: 14px;
+            padding: 12px 8px;
+            border: 1px solid #1a212b;
+            font-size: 0.75rem;
+            color: #9aa8b9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
         }
-        @keyframes blink {
-            0%,
-            100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.2;
-            }
+        .next-course-section .feature-grid .item .emoji {
+            font-size: 1.4rem;
+        }
+        .next-course-section .feature-grid .item .label {
+            font-weight: 500;
+            color: #bcc8d6;
         }
         @media (max-width: 480px) {
             .next-course-section {
-                padding: 24px 16px;
+                padding: 20px 16px 24px;
             }
-            .next-course-section .features-grid {
-                grid-template-columns: 1fr;
-            }
-            .next-course-section .notify-btn {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-        @media (max-width: 380px) {
-            .next-course-section .icon-big {
-                font-size: 2.8rem;
-            }
-            .next-course-section h2 {
-                font-size: 1.3rem;
+            .next-course-section .feature-grid {
+                grid-template-columns: 1fr 1fr;
             }
         }
 
@@ -476,29 +441,24 @@
             color: #4cdf8b;
         }
 
-        /* ===== PACKAGE GRID ===== */
-        .package-grid {
+        /* ===== COURSE GRID ===== */
+        .course-grid {
             display: grid;
             grid-template-columns: 1fr;
             gap: 24px;
             margin: 10px 0 30px;
         }
         @media (min-width: 640px) {
-            .package-grid {
+            .course-grid {
                 grid-template-columns: 1fr 1fr;
-            }
-            .package-grid .pkg-main {
-                grid-column: 1 / -1;
             }
         }
         @media (min-width: 900px) {
-            .package-grid {
+            .course-grid {
                 grid-template-columns: 1fr 1fr 1fr;
             }
-            .package-grid .pkg-main {
-                grid-column: 1 / -1;
-            }
         }
+
         .pkg-card {
             background: #141a22;
             border-radius: 18px;
@@ -515,12 +475,12 @@
             transform: translateY(-4px);
             box-shadow: 0 12px 36px rgba(245, 166, 35, 0.06);
         }
-        .pkg-card.pkg-main {
+        .pkg-card.best-seller {
             border-color: #f5a623;
             background: linear-gradient(145deg, #181f2a, #0f141c);
             box-shadow: 0 0 0 1px rgba(245, 166, 35, 0.2), 0 16px 48px rgba(245, 166, 35, 0.05);
         }
-        .pkg-card.pkg-main::before {
+        .pkg-card.best-seller::before {
             content: '★ BEST SELLER';
             position: absolute;
             top: 14px;
@@ -532,26 +492,6 @@
             padding: 4px 14px;
             border-radius: 30px;
             letter-spacing: 0.5px;
-        }
-        .pkg-card.pkg-empty {
-            opacity: 0.4;
-            filter: grayscale(0.7);
-            pointer-events: none;
-            min-height: 220px;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: #0c1017;
-            border-color: #1a212b;
-        }
-        .pkg-card.pkg-empty .pkg-name {
-            color: #3a4655;
-        }
-        .pkg-card.pkg-empty .pkg-price {
-            color: #2a3440;
-        }
-        .pkg-card.pkg-empty .pkg-desc {
-            color: #242e3a;
         }
         .pkg-badge {
             display: inline-block;
@@ -567,7 +507,7 @@
             align-self: flex-start;
         }
         .pkg-name {
-            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
             font-weight: 700;
             margin-bottom: 8px;
             color: #f0f4fa;
@@ -587,7 +527,7 @@
         .pkg-desc ul li {
             padding: 4px 0 4px 22px;
             position: relative;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             color: #bcc8d6;
         }
         .pkg-desc ul li::before {
@@ -598,7 +538,7 @@
             font-weight: 700;
         }
         .pkg-price {
-            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
             font-weight: 800;
             color: #f5a623;
             margin: 8px 0 16px;
@@ -609,6 +549,12 @@
             text-decoration: line-through;
             font-weight: 400;
             margin-left: 10px;
+        }
+        .pkg-price .discount-tag {
+            color: #4cdf8b;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 8px;
         }
         .enroll-btn {
             background: #f5a623;
@@ -635,11 +581,6 @@
         }
         .enroll-btn:active {
             transform: scale(0.97);
-        }
-        .enroll-btn.disabled {
-            opacity: 0.4;
-            pointer-events: none;
-            filter: grayscale(0.6);
         }
 
         /* ===== OVERLAYS ===== */
@@ -1448,15 +1389,37 @@
             <button class="logout-btn hidden" id="logoutBtn">প্রস্থান</button>
         </div>
 
-        <!-- ===== TOP COUNTDOWN TIMER ===== -->
-        <div class="top-countdown expired" id="topCountdown">
+        <!-- ===== TOP COUNTDOWN TIMER — EXPIRED ===== -->
+        <div class="top-countdown" id="topCountdown">
             <div class="label">
-                ⏳ <span>এনরোলমেন্ট বন্ধ</span>
+                ⏳ <span>মেয়াদ শেষ</span>
             </div>
             <div class="timer-wrap">
                 <span class="countdown-timer expired" id="countdownTimer">০০:০০:০০</span>
-                <span class="offer-tag">⏰ সময় শেষ</span>
+                <span class="offer-tag">⛔ বন্ধ</span>
             </div>
+        </div>
+
+        <!-- ===== NEXT COURSE WAITING SECTION ===== -->
+        <div class="next-course-section" id="nextCourseSection">
+            <span class="icon-big">🚀</span>
+            <div class="wait-badge">
+                <span class="pulse"></span> পরবর্তী ব্যাচ শীঘ্রই
+            </div>
+            <h2>🎯 <span>পরবর্তী কোর্সের জন্য অপেক্ষা করুন</span></h2>
+            <p class="sub-text">
+                আমাদের <strong>YouTube Automation ২.০</strong> কোর্স আসছে খুব শীঘ্রই।<br />
+                নতুন টুলস, আপডেটেড স্ট্র্যাটেজি এবং লাইভ সাপোর্ট সহ আরও উন্নত সংস্করণ।
+            </p>
+            <div class="feature-grid">
+                <div class="item"><span class="emoji">🤖</span><span class="label">AI ২.০</span></div>
+                <div class="item"><span class="emoji">📈</span><span class="label">নতুন SEO</span></div>
+                <div class="item"><span class="emoji">🎬</span><span class="label">অ্যাডভান্সড এডিটিং</span></div>
+                <div class="item"><span class="emoji">💬</span><span class="label">লাইভ সাপোর্ট</span></div>
+            </div>
+            <button class="notify-btn" id="notifyBtn">
+                <span class="bell">🔔</span> নোটিফিকেশন পান
+            </button>
         </div>
 
         <!-- ===== THUMBNAIL ===== -->
@@ -1487,67 +1450,11 @@
             <span class="promo-feedback" id="promoFeedback"></span>
         </div>
 
-        <!-- ===== PACKAGES ===== -->
-        <div class="section-title"><span>📦</span> আমাদের প্যাকেজসমূহ <span class="accent-line"></span></div>
-        <div class="package-grid">
-            <div class="pkg-card pkg-main" data-pkg="1">
-                <span class="pkg-badge">✅ সর্বাধিক জনপ্রিয়</span>
-                <div class="pkg-name">📘 প্যাকেজ ১ — ইউটিউব অল গাইডলাইন + SEO</div>
-                <div class="pkg-desc">
-                    <ul>
-                        <li>ইউটিউব চ্যানেল সেটআপ ও অটোমেশন</li>
-                        <li>SEO অপটিমাইজেশন (টাইটেল, ট্যাগ, ডেসক্রিপশন)</li>
-                        <li>ভিডিও আইডিয়া জেনারেশন ও কনটেন্ট প্ল্যান</li>
-                        <li>থাম্বনেইল ডিজাইন কৌশল</li>
-                        <li>অ্যালগরিদম বুস্ট টেকনিক</li>
-                        <li>মনিটাইজেশন ও আয়ের রুট</li>
-                        <li>আমাদের এখানে থাকবে মনিটাইজ হওয়া পর্যন্ত সাপোর্ট </li>
-                    </ul>
-                </div>
-                <div class="pkg-price" id="pkg1Price">
-                    ৳ ১,৫০০ <span class="old-price">৳ ৩,০০০</span>
-                </div>
-                <button class="enroll-btn" data-pkg="1">🎯 এনরোল করুন</button>
-            </div>
-            <div class="pkg-card pkg-empty" data-pkg="2">
-                <div class="pkg-name">⬜ প্যাকেজ ২</div>
-                <div class="pkg-desc">কোন তথ্য নেই</div>
-                <div class="pkg-price">৳ ০.০০</div>
-                <button class="enroll-btn disabled" disabled>🔒 শীঘ্রই আসছে</button>
-            </div>
-            <div class="pkg-card pkg-empty" data-pkg="3">
-                <div class="pkg-name">⬜ প্যাকেজ ৩</div>
-                <div class="pkg-desc">কোন তথ্য নেই</div>
-                <div class="pkg-price">৳ ০.০০</div>
-                <button class="enroll-btn disabled" disabled>🔒 শীঘ্রই আসছে</button>
-            </div>
-        </div>
+        <!-- ===== COURSE GRID ===== -->
+        <div class="section-title"><span>📦</span> আমাদের কোর্সসমূহ <span class="accent-line"></span></div>
+        <div class="course-grid" id="courseGrid"></div>
 
-        <!-- ===== NEXT COURSE — WAITING SECTION ===== -->
-        <div class="next-course-section visible" id="nextCourseSection">
-            <span class="coming-badge"><span class="dot"></span> আসছে খুব শীঘ্রই</span>
-            <span class="icon-big">🚀</span>
-            <h2>নেক্সট কোর্স — YouTube অ্যাডভান্সড</h2>
-            <p class="sub-heading">
-                আরও গভীরে যান! অ্যাডভান্সড SEO, ভাইরাল কনটেন্ট স্ট্র্যাটেজি এবং
-                অটোমেশন টুলস নিয়ে আমাদের পরবর্তী কোর্স আসছে।
-            </p>
-            <div class="features-grid">
-                <div class="item"><span>📊</span> অ্যাডভান্সড অ্যানালিটিক্স</div>
-                <div class="item"><span>🧠</span> AI কনটেন্ট জেনারেশন</div>
-                <div class="item"><span>📈</span> গ্রোথ হ্যাকিং টেকনিক</div>
-                <div class="item"><span>🤖</span> সম্পূর্ণ অটোমেশন সেটআপ</div>
-            </div>
-            <button class="notify-btn" id="notifyBtn">
-                🔔 নোটিফিকেশন পেতে চাই
-                <span class="badge">ফ্রি</span>
-            </button>
-            <p style="color:#5a6a7a;font-size:0.75rem;margin-top:14px;">
-                * লঞ্চ হলে আপনাকে ইমেইলে জানিয়ে দেওয়া হবে
-            </p>
-        </div>
-
-        <div class="footer">&copy; ২০২৬ — সব অধিকার সংরক্ষিত</div>
+        <div class="footer">&copy; ২০২৬ — সর্বস্বত্ব সংরক্ষিত</div>
     </div>
 
     <!-- ===== AUTH OVERLAY ===== -->
@@ -1605,7 +1512,6 @@
             </div>
             <div class="payment-instructions" id="paymentInstructions"></div>
 
-            <!-- ===== QR SCANNER SECTION ===== -->
             <div class="qr-section">
                 <div class="qr-wrapper">
                     <img id="qrCodeImg" src="https://placehold.co/200x200/1a212b/f5a623?text=QR+Code" alt="QR Code" />
@@ -1629,9 +1535,9 @@
             <div class="payment-amount-box">
                 <span class="label">পরিশোধের পরিমাণ</span>
                 <div class="amount-wrap">
-                    <span class="amount-old" id="amountOld">৳ ১,৫০০</span>
-                    <span class="amount-new" id="amountNew">৳ ১,৫০০</span>
-                    <span class="badge-save hidden" id="saveBadge">সেভ করুন ৬০০</span>
+                    <span class="amount-old" id="amountOld">৳ ২,২০০</span>
+                    <span class="amount-new" id="amountNew">৳ ২,২০০</span>
+                    <span class="badge-save hidden" id="saveBadge">সেভ করুন ৬৫০</span>
                 </div>
             </div>
 
@@ -1670,9 +1576,130 @@
         (function() {
             'use strict';
 
-            // ===== DOM REFS =====
-            const thumbImg = document.getElementById('thumbnailImg');
-            const thumbInput = document.getElementById('thumbInput');
+            // ========== COURSE DATA ==========
+            const courseData = [{
+                id: 1,
+                name: 'YouTube Automation with AI',
+                desc: 'AI দিয়ে পুরো ইউটিউব চ্যানেল অটোমেট করুন — ভিডিও আইডিয়া থেকে শুরু করে আপলোড, এসইও, সবকিছু!',
+                price: 2200,
+                oldPrice: 3500,
+                bestSeller: true,
+                chapters: [
+                    'AI দিয়ে আইডিয়া জেনারেশন',
+                    'স্ক্রিপ্ট রাইটিং উইথ ChatGPT',
+                    'ভয়েস ওভার উইথ AI',
+                    'AI দিয়ে থাম্বনেইল ডিজাইন',
+                    'অটোমেটেড আপলোড সিস্টেম',
+                    'SEO অপটিমাইজেশন উইথ AI',
+                    'মনিটাইজেশন কৌশল'
+                ]
+            }, {
+                id: 2,
+                name: 'SEO Mastery 2026',
+                desc: 'ইউটিউব সার্চ র্যাঙ্কিংয়ের গোপন কৌশল — ভিডিও টাইটেল, ট্যাগ, ডেসক্রিপশন অপটিমাইজ করুন।',
+                price: 1800,
+                oldPrice: null,
+                bestSeller: false,
+                chapters: [
+                    'কীওয়ার্ড রিসার্চ',
+                    'টাইটেল অপটিমাইজেশন',
+                    'ট্যাগ ও ডেসক্রিপশন কৌশল',
+                    'YouTube অ্যালগরিদম বুস্ট',
+                    'র্যাঙ্ক ট্র্যাকিং'
+                ]
+            }, {
+                id: 3,
+                name: 'Content Creation Pro',
+                desc: 'প্রফেশনাল মানের কনটেন্ট তৈরি করুন — স্ক্রিপ্ট, শুটিং, এডিটিং, স্টোরিটেলিং।',
+                price: 1500,
+                oldPrice: null,
+                bestSeller: false,
+                chapters: [
+                    'কনটেন্ট প্ল্যানিং',
+                    'স্ক্রিপ্ট রাইটিং',
+                    'শুটিং টেকনিক',
+                    'এডিটিং প্রক্রিয়া',
+                    'স্টোরিটেলিং মাস্টারি'
+                ]
+            }, {
+                id: 4,
+                name: 'Thumbnail Design Secrets',
+                desc: 'আই-ক্যাচিং থাম্বনেইল ডিজাইন করুন যা ক্লিক রেট ৩০% বাড়ায়।',
+                price: 1200,
+                oldPrice: null,
+                bestSeller: false,
+                chapters: [
+                    'ডিজাইন প্রিন্সিপল',
+                    'রঙ ও টাইপোগ্রাফি',
+                    'ফটোশপ বেসিক',
+                    'ক্যানভা প্রো টিপস',
+                    'স্প্লিট টেস্টিং'
+                ]
+            }, {
+                id: 5,
+                name: 'Monetization & Growth',
+                desc: 'চ্যানেল মনিটাইজেশন, আয়ের উৎস, এবং সাবস্ক্রাইবার বৃদ্ধির কৌশল।',
+                price: 1600,
+                oldPrice: null,
+                bestSeller: false,
+                chapters: [
+                    'মনিটাইজেশন শর্ত',
+                    'AdSense সেটআপ',
+                    'স্পনসরশিপ কৌশল',
+                    'অ্যাফিলিয়েট মার্কেটিং',
+                    'মেম্বারশিপ ও সুপারথ্যাঙ্কস'
+                ]
+            }, {
+                id: 6,
+                name: 'AI Video Editing',
+                desc: 'AI টুল ব্যবহার করে দ্রুত, পেশাদার মানের ভিডিও এডিটিং শিখুন।',
+                price: 1700,
+                oldPrice: null,
+                bestSeller: false,
+                chapters: [
+                    'AI ভিডিও এডিটর পরিচিতি',
+                    'অটো কাট ও ট্রিম',
+                    'AI ট্রানজিশন ও ইফেক্ট',
+                    'অডিও এনহ্যান্সমেন্ট',
+                    'কালার গ্রেডিং উইথ AI'
+                ]
+            }, {
+                id: 7,
+                name: 'YouTube Analytics',
+                desc: 'ডেটা বিশ্লেষণ করে ভিডিও পারফরম্যান্স বুঝুন এবং স্ট্র্যাটেজি ঠিক করুন।',
+                price: 1300,
+                oldPrice: null,
+                bestSeller: false,
+                chapters: [
+                    'Analytics ড্যাশবোর্ড',
+                    'রিচ ও ইম্প্রেশন',
+                    'অডিয়েন্স ইনসাইট',
+                    'ভিউ ড্রপের কারণ',
+                    'ডেটা-চালিত সিদ্ধান্ত'
+                ]
+            }, {
+                id: 8,
+                name: 'Channel Management',
+                desc: 'সফল ইউটিউব চ্যানেল পরিচালনার সব টেকনিক — টিম ম্যানেজমেন্ট থেকে ব্র্যান্ডিং।',
+                price: 1100,
+                oldPrice: null,
+                bestSeller: false,
+                chapters: [
+                    'চ্যানেল ব্র্যান্ডিং',
+                    'আপলোড শিডিউল',
+                    'কমিউনিটি ম্যানেজমেন্ট',
+                    'কোলাবরেশন কৌশল',
+                    'লং-টার্ম গ্রোথ প্ল্যান'
+                ]
+            }];
+
+            // ========== DOM REFS ==========
+            const courseGrid = document.getElementById('courseGrid');
+            const promoInput = document.getElementById('promoInput');
+            const applyPromoBtn = document.getElementById('applyPromoBtn');
+            const promoFeedback = document.getElementById('promoFeedback');
+
+            // Auth & User
             const authOverlay = document.getElementById('authOverlay');
             const closeAuthBtn = document.getElementById('closeAuthBtn');
             const authTitle = document.getElementById('authTitle');
@@ -1683,6 +1710,10 @@
             const authSubmitBtn = document.getElementById('authSubmitBtn');
             const authSwitchLink = document.getElementById('authSwitchLink');
             const authSwitchText = document.getElementById('authSwitchText');
+            const userGreeting = document.getElementById('userGreeting');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            // Details / Payment
             const detailsOverlay = document.getElementById('detailsOverlay');
             const closeDetailsBtn = document.getElementById('closeDetailsBtn');
             const detailsEmail = document.getElementById('detailsEmail');
@@ -1697,29 +1728,8 @@
             const backToDetailsBtn = document.getElementById('backToDetailsBtn');
             const paymentError = document.getElementById('paymentError');
             const paymentOptions = document.querySelectorAll('.payment-options button');
-            const waitingOverlay = document.getElementById('waitingOverlay');
-            const pkgPriceEl = document.getElementById('pkg1Price');
-            const userGreeting = document.getElementById('userGreeting');
-            const logoutBtn = document.getElementById('logoutBtn');
-            const enrollBtns = document.querySelectorAll('.enroll-btn[data-pkg]');
-            const toast = document.getElementById('toast');
-            const notifyBtn = document.getElementById('notifyBtn');
 
-            // Promo (main)
-            const promoInput = document.getElementById('promoInput');
-            const applyPromoBtn = document.getElementById('applyPromoBtn');
-            const promoFeedback = document.getElementById('promoFeedback');
-
-            // Promo (modal)
-            const promoCodeInputModal = document.getElementById('promoCodeInputModal');
-            const applyPromoModalBtn = document.getElementById('applyPromoModalBtn');
-            const promoStatusModal = document.getElementById('promoStatusModal');
-
-            // Countdown
-            const countdownTimer = document.getElementById('countdownTimer');
-            const topCountdown = document.getElementById('topCountdown');
-
-            // Payment details
+            // Payment Details overlay
             const paymentDetailsOverlay = document.getElementById('paymentDetailsOverlay');
             const closePaymentDetails = document.getElementById('closePaymentDetails');
             const paymentIcon = document.getElementById('paymentIcon');
@@ -1733,19 +1743,31 @@
             const verifyBtn = document.getElementById('verifyBtn');
             const verifyStatus = document.getElementById('verifyStatus');
 
-            // QR code
+            // QR
             const qrCodeImg = document.getElementById('qrCodeImg');
             const qrInput = document.getElementById('qrInput');
 
-            // ===== STATE =====
+            // Promo modal
+            const promoCodeInputModal = document.getElementById('promoCodeInputModal');
+            const applyPromoModalBtn = document.getElementById('applyPromoModalBtn');
+            const promoStatusModal = document.getElementById('promoStatusModal');
+
+            // Countdown
+            const countdownTimer = document.getElementById('countdownTimer');
+
+            // Others
+            const thumbImg = document.getElementById('thumbnailImg');
+            const thumbInput = document.getElementById('thumbInput');
+            const waitingOverlay = document.getElementById('waitingOverlay');
+            const toast = document.getElementById('toast');
+            const notifyBtn = document.getElementById('notifyBtn');
+
+            // ========== STATE ==========
             let isLoginMode = true;
             let pendingEnrollPkg = null;
             let promoActive = false;
-            let countdownInterval = null;
-            // ——— timer is permanently at 0 because enrollment is closed ———
-            let remainingSeconds = 0;
 
-            // ===== PAYMENT GATEWAY DATA =====
+            // ========== PAYMENT GATEWAY DATA ==========
             const gatewayData = {
                 bKash: {
                     icon: '📱',
@@ -1788,30 +1810,7 @@
                 }
             };
 
-            // ===== COUNTDOWN (always 00:00:00) =====
-            function startCountdown() {
-                // Always 0 — enrollment closed
-                remainingSeconds = 0;
-                updateCountdownDisplay();
-                // No need to run interval, but we keep it for safety
-                if (countdownInterval) clearInterval(countdownInterval);
-                countdownInterval = setInterval(function() {
-                    // stays at 0
-                    updateCountdownDisplay();
-                }, 1000);
-            }
-
-            function updateCountdownDisplay() {
-                const hrs = Math.floor(remainingSeconds / 3600);
-                const mins = Math.floor((remainingSeconds % 3600) / 60);
-                const secs = remainingSeconds % 60;
-                countdownTimer.textContent =
-                    `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-                countdownTimer.classList.add('expired');
-                topCountdown.classList.add('expired');
-            }
-
-            // ===== AUTH HELPERS =====
+            // ========== AUTH HELPERS ==========
             function getUsers() { try { return JSON.parse(localStorage.getItem('yta_users')) || {}; } catch { return {}; } }
 
             function saveUsers(users) { localStorage.setItem('yta_users', JSON.stringify(users)); }
@@ -1849,29 +1848,107 @@
                 setTimeout(() => toast.classList.add('hidden'), 3500);
             }
 
-            // ===== THUMBNAIL =====
-            thumbInput.addEventListener('change', function(e) {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function(ev) { thumbImg.src = ev.target.result; };
-                reader.readAsDataURL(file);
-                thumbInput.value = '';
-            });
+            // ========== COUNTDOWN — ALWAYS EXPIRED ==========
+            // Timer is hardcoded to 00:00:00; no countdown logic needed.
+            // The HTML already shows ০০:০০:০০ with .expired class.
 
-            // ===== QR CODE CHANGE =====
-            qrInput.addEventListener('change', function(e) {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function(ev) {
-                    qrCodeImg.src = ev.target.result;
-                };
-                reader.readAsDataURL(file);
-                qrInput.value = '';
-            });
+            // ========== RENDER COURSES ==========
+            function renderCourses() {
+                if (!courseGrid) return;
+                let html = '';
+                courseData.forEach((course) => {
+                    const isBestSeller = course.bestSeller || false;
+                    const promoDiscount = (promoActive && course.id === 1);
+                    const displayPrice = promoDiscount ? 1550 : course.price;
+                    const displayOldPrice = promoDiscount ? course.price : (course.oldPrice || null);
+                    const discountTag = promoDiscount ? '<span class="discount-tag">(প্রোমো)</span>' : '';
 
-            // ===== AUTH OVERLAY =====
+                    let chapterList = '';
+                    if (course.chapters && course.chapters.length) {
+                        chapterList = '<ul>';
+                        course.chapters.forEach(ch => {
+                            chapterList += `<li>${ch}</li>`;
+                        });
+                        chapterList += '</ul>';
+                    }
+
+                    const bestSellerClass = isBestSeller ? 'best-seller' : '';
+                    const badgeHtml = isBestSeller ? '<span class="pkg-badge">✅ সর্বাধিক জনপ্রিয়</span>' : '';
+
+                    html += `
+                        <div class="pkg-card ${bestSellerClass}" data-course-id="${course.id}">
+                            ${badgeHtml}
+                            <div class="pkg-name">${course.name}</div>
+                            <div class="pkg-desc">
+                                ${course.desc}
+                                ${chapterList}
+                            </div>
+                            <div class="pkg-price" id="price-${course.id}">
+                                ৳ ${displayPrice.toLocaleString()}
+                                ${displayOldPrice ? `<span class="old-price">৳ ${displayOldPrice.toLocaleString()}</span>` : ''}
+                                ${discountTag}
+                            </div>
+                            <button class="enroll-btn" data-pkg="${course.id}">🎯 এনরোল করুন</button>
+                        </div>
+                    `;
+                });
+                courseGrid.innerHTML = html;
+
+                document.querySelectorAll('.enroll-btn[data-pkg]').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        const pkgId = parseInt(this.dataset.pkg, 10);
+                        handleEnroll(pkgId);
+                    });
+                });
+            }
+
+            // ========== PROMO ==========
+            function applyPromo() {
+                const val = promoInput.value.trim();
+                const modalVal = promoCodeInputModal.value.trim();
+                if (promoInput.value !== modalVal) promoInput.value = modalVal;
+                if (promoCodeInputModal.value !== val) promoCodeInputModal.value = val;
+
+                const hasText = val.length > 0 || modalVal.length > 0;
+                promoActive = hasText;
+
+                if (hasText) {
+                    promoFeedback.textContent = '✅ ডিসকাউন্ট প্রয়োগ! (শুধু AI কোর্সের জন্য)';
+                    promoFeedback.className = 'promo-feedback discount';
+                } else {
+                    promoFeedback.textContent = '';
+                    promoFeedback.className = 'promo-feedback';
+                }
+
+                renderCourses();
+
+                if (paymentDetailsOverlay.classList.contains('active')) {
+                    updateModalPromoUI(promoActive);
+                }
+            }
+
+            function updateModalPromoUI(active) {
+                const course = courseData.find(c => c.id === 1);
+                if (!course) return;
+                const displayPrice = active ? 1550 : course.price;
+                const displayOldPrice = active ? course.price : (course.oldPrice || null);
+                amountOld.textContent = displayOldPrice ? `৳ ${displayOldPrice.toLocaleString()}` : '';
+                amountNew.textContent = `৳ ${displayPrice.toLocaleString()}`;
+                if (active) {
+                    amountNew.classList.add('discounted');
+                    saveBadge.classList.remove('hidden');
+                    saveBadge.textContent = `সেভ করুন ${(course.price - 1550).toLocaleString()}`;
+                    promoStatusModal.textContent = '✅ প্রোমো প্রয়োগ!';
+                    promoStatusModal.className = 'promo-status active';
+                } else {
+                    amountNew.classList.remove('discounted');
+                    saveBadge.classList.add('hidden');
+                    promoStatusModal.textContent = '';
+                    promoStatusModal.className = 'promo-status';
+                }
+            }
+
+            // ========== AUTH OVERLAY ==========
             function openAuth(mode, callback) {
                 isLoginMode = (mode === 'login');
                 authError.textContent = '';
@@ -1996,83 +2073,36 @@
                 showToast('👋 লগ আউট হয়েছে');
             });
 
-            // ===== PROMO =====
-            function applyPromo() {
-                const val = promoInput.value.trim();
-                const modalVal = promoCodeInputModal.value.trim();
-                if (promoInput.value !== modalVal) promoInput.value = modalVal;
-                if (promoCodeInputModal.value !== val) promoCodeInputModal.value = val;
-                const hasText = val.length > 0 || modalVal.length > 0;
-                promoActive = hasText;
-
-                if (hasText) {
-                    promoFeedback.textContent = '✅ ডিসকাউন্ট প্রয়োগ! মূল্য ৯০০ টাকা';
-                    promoFeedback.className = 'promo-feedback discount';
-                } else {
-                    promoFeedback.textContent = '';
-                    promoFeedback.className = 'promo-feedback';
-                }
-                updatePkgPrice();
-                if (paymentDetailsOverlay.classList.contains('active')) {
-                    updateModalPromoUI(promoActive);
-                }
-            }
-
-            function updatePkgPrice() {
-                if (promoActive) {
-                    pkgPriceEl.innerHTML =
-                        '৳ ৯০০ <span class="old-price">৳ ১,৫০০</span> <span style="color:#4cdf8b;font-size:0.8rem;font-weight:600;">(প্রোমো)</span>';
-                } else {
-                    pkgPriceEl.innerHTML = '৳ ১,৫০০ <span class="old-price">৳ ৩,০০০</span>';
-                }
-            }
-
-            function updateModalPromoUI(active) {
-                const oldPrice = '৳ ১,৫০০';
-                const newPrice = active ? '৳ ৯০০' : '৳ ১,৫০০';
-                amountOld.textContent = oldPrice;
-                amountNew.textContent = newPrice;
-                if (active) {
-                    amountNew.classList.add('discounted');
-                    saveBadge.classList.remove('hidden');
-                    saveBadge.textContent = 'সেভ করুন ৬০০';
-                    promoStatusModal.textContent = '✅ প্রোমো প্রয়োগ!';
-                    promoStatusModal.className = 'promo-status active';
-                } else {
-                    amountNew.classList.remove('discounted');
-                    saveBadge.classList.add('hidden');
-                    promoStatusModal.textContent = '';
-                    promoStatusModal.className = 'promo-status';
-                }
-            }
-
-            applyPromoBtn.addEventListener('click', applyPromo);
-            applyPromoModalBtn.addEventListener('click', function() {
-                promoInput.value = promoCodeInputModal.value;
-                applyPromo();
+            // ===== THUMBNAIL =====
+            thumbInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(ev) { thumbImg.src = ev.target.result; };
+                reader.readAsDataURL(file);
+                thumbInput.value = '';
             });
-            promoInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault();
-                    applyPromoBtn.click(); } });
-            promoCodeInputModal.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault();
-                    applyPromoModalBtn.click(); } });
 
-            // ===== NOTIFY BUTTON =====
-            notifyBtn.addEventListener('click', function() {
-                const user = getCurrentUser();
-                if (!user) {
-                    openAuth('login', function() {
-                        showToast('✅ নোটিফিকেশন সেটআপ হয়েছে!');
-                    });
-                    return;
-                }
-                showToast('🔔 আপনি নোটিফিকেশন পাবেন!');
+            // ===== QR CODE CHANGE =====
+            qrInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    qrCodeImg.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+                qrInput.value = '';
             });
 
             // ===== DETAILS & PAYMENT =====
-            function openDetailsModal(pkgId) {
+            function openDetailsModal(courseId) {
                 const user = getCurrentUser();
-                if (!user) { openAuth('login', function() { openDetailsModal(pkgId); }); return; }
-                pendingEnrollPkg = pkgId;
+                if (!user) {
+                    openAuth('login', function() { openDetailsModal(courseId); });
+                    return;
+                }
+                pendingEnrollPkg = courseId;
                 detailsEmail.value = user.email;
                 fullName.value = '';
                 phoneNumber.value = '';
@@ -2245,28 +2275,47 @@
 
             // ===== ENROLL =====
             function handleEnroll(pkgId) {
-                if (pkgId !== '1') return;
+                const course = courseData.find(c => c.id === pkgId);
+                if (!course) return;
                 const user = getCurrentUser();
-                if (!user) { openAuth('login', function() { handleEnroll(pkgId); }); return; }
+                if (!user) {
+                    openAuth('login', function() { handleEnroll(pkgId); });
+                    return;
+                }
                 openDetailsModal(pkgId);
             }
 
-            enrollBtns.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const pkg = this.dataset.pkg;
-                    handleEnroll(pkg);
-                });
+            // ===== NOTIFY BUTTON =====
+            notifyBtn.addEventListener('click', function() {
+                const user = getCurrentUser();
+                if (!user) {
+                    openAuth('login', function() {
+                        showToast('✅ নোটিফিকেশন চালু হয়েছে!');
+                    });
+                    return;
+                }
+                showToast('🔔 আপনি নোটিফিকেশন পাবেন!');
             });
 
             // ===== INIT =====
-            updateUserBar();
-            startCountdown();
-            promoActive = false;
-            updatePkgPrice();
-            if (getCurrentUser()) console.log('✅ লগইনকৃত: ' + getCurrentUser().email);
+            applyPromoBtn.addEventListener('click', applyPromo);
+            applyPromoModalBtn.addEventListener('click', function() {
+                promoInput.value = promoCodeInputModal.value;
+                applyPromo();
+            });
+            promoInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault();
+                    applyPromoBtn.click(); } });
+            promoCodeInputModal.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault();
+                    applyPromoModalBtn.click(); } });
 
-            // Show the next course section immediately since timer is at 0
-            document.getElementById('nextCourseSection').classList.add('visible');
+            renderCourses();
+            updateUserBar();
+
+            // No countdown start — timer is already at 00:00:00 in HTML
+
+            if (promoInput.value.trim().length > 0) {
+                applyPromo();
+            }
 
         })();
     </script>
