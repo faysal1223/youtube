@@ -56,7 +56,7 @@
             gap: 8px;
         }
         .top-countdown .label span {
-            color: #f87171;
+            color: #f5a623;
             font-weight: 600;
         }
         .top-countdown .timer-wrap {
@@ -68,11 +68,11 @@
             font-family: 'Courier New', monospace;
             font-weight: 700;
             font-size: 1.6rem;
-            color: #f87171;
-            background: rgba(248, 113, 113, 0.08);
+            color: #f5a623;
+            background: rgba(245, 166, 35, 0.08);
             padding: 4px 18px;
             border-radius: 40px;
-            border: 1px solid rgba(248, 113, 113, 0.2);
+            border: 1px solid rgba(245, 166, 35, 0.2);
             letter-spacing: 2px;
             min-width: 130px;
             text-align: center;
@@ -83,13 +83,13 @@
             background: rgba(248, 113, 113, 0.08);
         }
         .top-countdown .offer-tag {
-            background: rgba(248, 113, 113, 0.12);
-            color: #f87171;
+            background: rgba(76, 223, 139, 0.12);
+            color: #4cdf8b;
             font-size: 0.75rem;
             font-weight: 600;
             padding: 4px 16px;
             border-radius: 30px;
-            border: 1px solid rgba(248, 113, 113, 0.15);
+            border: 1px solid rgba(76, 223, 139, 0.15);
             white-space: nowrap;
         }
         @media (max-width: 600px) {
@@ -107,155 +107,6 @@
                 font-size: 1.2rem;
                 min-width: 100px;
                 padding: 4px 12px;
-            }
-        }
-
-        /* ===== NEXT COURSE WAITING SECTION ===== */
-        .next-course-section {
-            background: linear-gradient(145deg, #141a22, #0f141c);
-            border-radius: 18px;
-            padding: 28px 24px 32px;
-            border: 1px solid #2a323e;
-            margin: -8px 0 30px;
-            text-align: center;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-        .next-course-section::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 30% 50%, rgba(245, 166, 35, 0.04), transparent 70%);
-            pointer-events: none;
-        }
-        .next-course-section .icon-big {
-            font-size: 3rem;
-            display: block;
-            margin-bottom: 6px;
-        }
-        .next-course-section h2 {
-            font-size: clamp(1.3rem, 2.8vw, 1.9rem);
-            font-weight: 800;
-            color: #f0f4fa;
-            margin-bottom: 8px;
-            position: relative;
-        }
-        .next-course-section h2 span {
-            background: linear-gradient(135deg, #f5a623, #f7c948);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .next-course-section .sub-text {
-            color: #9aa8b9;
-            font-size: clamp(0.95rem, 1.6vw, 1.1rem);
-            max-width: 520px;
-            margin: 0 auto 16px;
-            line-height: 1.7;
-            position: relative;
-        }
-        .next-course-section .sub-text strong {
-            color: #f5a623;
-        }
-        .next-course-section .wait-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(245, 166, 35, 0.08);
-            border: 1px solid rgba(245, 166, 35, 0.15);
-            padding: 6px 20px;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            color: #f5a623;
-            font-weight: 500;
-            position: relative;
-            margin-bottom: 10px;
-        }
-        .next-course-section .wait-badge .pulse {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #f5a623;
-            animation: pulse-dot 1.6s ease-in-out infinite;
-        }
-        @keyframes pulse-dot {
-            0%,
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-            50% {
-                opacity: 0.3;
-                transform: scale(0.6);
-            }
-        }
-        .next-course-section .notify-btn {
-            background: #f5a623;
-            color: #0b0d11;
-            border: none;
-            padding: 12px 32px;
-            border-radius: 60px;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 8px;
-            position: relative;
-        }
-        .next-course-section .notify-btn:hover {
-            background: #f7b93b;
-            transform: scale(1.04);
-            box-shadow: 0 8px 32px rgba(245, 166, 35, 0.25);
-        }
-        .next-course-section .notify-btn:active {
-            transform: scale(0.97);
-        }
-        .next-course-section .notify-btn .bell {
-            font-size: 1.1rem;
-        }
-        .next-course-section .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 12px;
-            margin: 16px 0 8px;
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
-            position: relative;
-        }
-        .next-course-section .feature-grid .item {
-            background: #0c1017;
-            border-radius: 14px;
-            padding: 12px 8px;
-            border: 1px solid #1a212b;
-            font-size: 0.75rem;
-            color: #9aa8b9;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-        }
-        .next-course-section .feature-grid .item .emoji {
-            font-size: 1.4rem;
-        }
-        .next-course-section .feature-grid .item .label {
-            font-weight: 500;
-            color: #bcc8d6;
-        }
-        @media (max-width: 480px) {
-            .next-course-section {
-                padding: 20px 16px 24px;
-            }
-            .next-course-section .feature-grid {
-                grid-template-columns: 1fr 1fr;
             }
         }
 
@@ -581,6 +432,82 @@
         }
         .enroll-btn:active {
             transform: scale(0.97);
+        }
+
+        /* ===== USER BAR ===== */
+        .user-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 14px;
+            padding: 12px 0 4px;
+            flex-wrap: wrap;
+        }
+        .user-bar .user-greeting {
+            font-size: 0.9rem;
+            color: #9aa8b9;
+        }
+        .user-bar .user-greeting strong {
+            color: #f0f4fa;
+        }
+        .user-bar .balance-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #0c1017;
+            padding: 4px 14px 4px 10px;
+            border-radius: 40px;
+            border: 1px solid #2a3440;
+            font-size: 0.85rem;
+            color: #bcc8d6;
+        }
+        .user-bar .balance-area .balance-amount {
+            color: #4cdf8b;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .user-bar .balance-area .deposit-btn {
+            background: none;
+            border: 1px solid #f5a623;
+            color: #f5a623;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 600;
+        }
+        .user-bar .balance-area .deposit-btn:hover {
+            background: #f5a623;
+            color: #0b0d11;
+        }
+        .user-bar .track-btn {
+            background: none;
+            border: 1px solid #2a3440;
+            color: #9aa8b9;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .user-bar .track-btn:hover {
+            border-color: #f5a623;
+            color: #f5a623;
+        }
+        .user-bar .logout-btn {
+            background: none;
+            border: 1px solid #2a3440;
+            color: #9aa8b9;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .user-bar .logout-btn:hover {
+            border-color: #f87171;
+            color: #f87171;
         }
 
         /* ===== OVERLAYS ===== */
@@ -1240,36 +1167,6 @@
             margin-top: 4px;
         }
 
-        .user-bar {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 14px;
-            padding: 12px 0 4px;
-            flex-wrap: wrap;
-        }
-        .user-bar .user-greeting {
-            font-size: 0.9rem;
-            color: #9aa8b9;
-        }
-        .user-bar .user-greeting strong {
-            color: #f0f4fa;
-        }
-        .user-bar .logout-btn {
-            background: none;
-            border: 1px solid #2a3440;
-            color: #9aa8b9;
-            padding: 6px 18px;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: 0.25s;
-        }
-        .user-bar .logout-btn:hover {
-            border-color: #f87171;
-            color: #f87171;
-        }
-
         .footer {
             margin-top: 50px;
             padding: 20px 0 10px;
@@ -1296,6 +1193,171 @@
         }
         .hidden {
             display: none !important;
+        }
+
+        /* ===== TRACKING CARDS ===== */
+        .tracking-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 8px;
+        }
+        .tracking-card {
+            background: #0c1017;
+            border-radius: 18px;
+            border: 1px solid #232b36;
+            padding: 20px 22px 22px;
+            transition: border-color 0.3s;
+        }
+        .tracking-card:hover {
+            border-color: #2a3440;
+        }
+        .tracking-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #1a212b;
+        }
+        .tracking-card-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #f0f4fa;
+        }
+        .tracking-card-header .tracking-date {
+            font-size: 0.8rem;
+            color: #5a6a7a;
+            white-space: nowrap;
+            background: #141a22;
+            padding: 4px 14px;
+            border-radius: 30px;
+            border: 1px solid #1a212b;
+        }
+        .tracking-card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .tracking-card-body .tracking-desc {
+            color: #bcc8d6;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+        .tracking-chapters {
+            background: #141a22;
+            border-radius: 14px;
+            padding: 14px 16px;
+            border: 1px solid #1a212b;
+        }
+        .tracking-chapters strong {
+            color: #f0f4fa;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+        }
+        .tracking-chapters ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px 12px;
+        }
+        @media (max-width: 480px) {
+            .tracking-chapters ul {
+                grid-template-columns: 1fr;
+            }
+        }
+        .tracking-chapters ul li {
+            padding: 3px 0 3px 20px;
+            position: relative;
+            font-size: 0.82rem;
+            color: #9aa8b9;
+        }
+        .tracking-chapters ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #f5a623;
+            font-weight: 700;
+        }
+        .tracking-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #1a212b;
+        }
+        .tracking-price {
+            font-weight: 700;
+            color: #f5a623;
+            font-size: 1.1rem;
+        }
+        .tracking-price .price-label {
+            font-weight: 400;
+            color: #9aa8b9;
+            font-size: 0.85rem;
+        }
+        .tracking-status-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .tracking-status-group .status-badge {
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-pending {
+            background: rgba(245, 166, 35, 0.15);
+            color: #f5a623;
+        }
+        .status-running {
+            background: rgba(76, 223, 139, 0.15);
+            color: #4cdf8b;
+        }
+        .status-complete {
+            background: rgba(76, 223, 139, 0.25);
+            color: #4cdf8b;
+        }
+        .status-cancel {
+            background: rgba(248, 113, 113, 0.15);
+            color: #f87171;
+        }
+        .tracking-change-btn {
+            background: none;
+            border: 1px solid #2a3440;
+            color: #9aa8b9;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tracking-change-btn:hover {
+            border-color: #f5a623;
+            color: #f5a623;
+        }
+        .tracking-empty {
+            text-align: center;
+            padding: 50px 0;
+            color: #5a6a7a;
+            font-size: 1.1rem;
+        }
+        .tracking-empty .empty-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 12px;
         }
 
         @media (max-width: 480px) {
@@ -1368,6 +1430,25 @@
                 width: 130px;
                 height: 130px;
             }
+            .user-bar .balance-area {
+                font-size: 0.75rem;
+                padding: 2px 10px 2px 8px;
+            }
+            .user-bar .balance-area .balance-amount {
+                font-size: 0.85rem;
+            }
+            .tracking-card {
+                padding: 16px;
+            }
+            .tracking-card-header h3 {
+                font-size: 1rem;
+            }
+            .tracking-card-header .tracking-date {
+                font-size: 0.7rem;
+            }
+            .tracking-chapters ul {
+                grid-template-columns: 1fr;
+            }
         }
         @media (max-width: 380px) {
             .hero h1 {
@@ -1386,40 +1467,24 @@
         <!-- ===== USER BAR ===== -->
         <div class="user-bar" id="userBar">
             <span class="user-greeting" id="userGreeting">👋 অতিথি</span>
+            <div class="balance-area" id="balanceArea">
+                <span>💰</span>
+                <span class="balance-amount" id="balanceDisplay">০</span>
+                <button class="deposit-btn" id="depositBtn">Balance </button>
+            </div>
+            <button class="track-btn" id="trackBtn">📊 My Course</button>
             <button class="logout-btn hidden" id="logoutBtn">প্রস্থান</button>
         </div>
 
-        <!-- ===== TOP COUNTDOWN TIMER — EXPIRED ===== -->
+        <!-- ===== TOP COUNTDOWN TIMER ===== -->
         <div class="top-countdown" id="topCountdown">
             <div class="label">
-                ⏳ <span>মেয়াদ শেষ</span>
+                ⏳ <span>এনরোলমেন্ট মেয়াদ</span>
             </div>
             <div class="timer-wrap">
-                <span class="countdown-timer expired" id="countdownTimer">০০:০০:০০</span>
-                <span class="offer-tag">⛔ বন্ধ</span>
+                <span class="countdown-timer" id="countdownTimer">১৬৮:০০:০০</span>
+                <span class="offer-tag">🔥 সীমিত সময়</span>
             </div>
-        </div>
-
-        <!-- ===== NEXT COURSE WAITING SECTION ===== -->
-        <div class="next-course-section" id="nextCourseSection">
-            <span class="icon-big">🚀</span>
-            <div class="wait-badge">
-                <span class="pulse"></span> পরবর্তী ব্যাচ শীঘ্রই
-            </div>
-            <h2>🎯 <span>পরবর্তী কোর্সের জন্য অপেক্ষা করুন</span></h2>
-            <p class="sub-text">
-                আমাদের <strong>YouTube Automation ২.০</strong> কোর্স আসছে খুব শীঘ্রই।<br />
-                নতুন টুলস, আপডেটেড স্ট্র্যাটেজি এবং লাইভ সাপোর্ট সহ আরও উন্নত সংস্করণ।
-            </p>
-            <div class="feature-grid">
-                <div class="item"><span class="emoji">🤖</span><span class="label">AI ২.০</span></div>
-                <div class="item"><span class="emoji">📈</span><span class="label">নতুন SEO</span></div>
-                <div class="item"><span class="emoji">🎬</span><span class="label">অ্যাডভান্সড এডিটিং</span></div>
-                <div class="item"><span class="emoji">💬</span><span class="label">লাইভ সাপোর্ট</span></div>
-            </div>
-            <button class="notify-btn" id="notifyBtn">
-                <span class="bell">🔔</span> নোটিফিকেশন পান
-            </button>
         </div>
 
         <!-- ===== THUMBNAIL ===== -->
@@ -1451,7 +1516,7 @@
         </div>
 
         <!-- ===== COURSE GRID ===== -->
-        <div class="section-title"><span>📦</span> আমাদের কোর্সসমূহ <span class="accent-line"></span></div>
+        <div class="section-title"><span>📦</span> Our Course <span class="accent-line"></span></div>
         <div class="course-grid" id="courseGrid"></div>
 
         <div class="footer">&copy; ২০২৬ — সর্বস্বত্ব সংরক্ষিত</div>
@@ -1495,6 +1560,30 @@
                 </div>
                 <button class="btn-secondary" id="backToDetailsBtn">◀ ফিরে যান</button>
                 <div class="error-msg" id="paymentError"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DEPOSIT OVERLAY ===== -->
+    <div class="overlay" id="depositOverlay">
+        <div class="modal">
+            <button class="close-btn" id="closeDepositBtn">✕</button>
+            <h2>💰 ডিপোজিট</h2>
+            <p class="sub">আপনার অ্যাকাউন্টে টাকা যোগ করুন</p>
+            <div class="form-group"><label>পরিমাণ (টাকা)</label><input type="number" id="depositAmount" placeholder="যেমন: ৫০০" min="1" /></div>
+            <button class="btn-primary" id="depositSubmitBtn">✅ জমা দিন</button>
+            <div class="error-msg" id="depositError"></div>
+        </div>
+    </div>
+
+    <!-- ===== TRACKING OVERLAY ===== -->
+    <div class="overlay" id="trackingOverlay">
+        <div class="modal" style="max-width: 720px;">
+            <button class="close-btn" id="closeTrackingBtn">✕</button>
+            <h2>📊 My Course</h2>
+            <p class="sub">আপনার কেনা কোর্সগুলোর বিস্তারিত তথ্য</p>
+            <div id="trackingContent">
+                <!-- dynamically filled -->
             </div>
         </div>
     </div>
@@ -1699,7 +1788,6 @@
             const applyPromoBtn = document.getElementById('applyPromoBtn');
             const promoFeedback = document.getElementById('promoFeedback');
 
-            // Auth & User
             const authOverlay = document.getElementById('authOverlay');
             const closeAuthBtn = document.getElementById('closeAuthBtn');
             const authTitle = document.getElementById('authTitle');
@@ -1712,8 +1800,18 @@
             const authSwitchText = document.getElementById('authSwitchText');
             const userGreeting = document.getElementById('userGreeting');
             const logoutBtn = document.getElementById('logoutBtn');
+            const balanceDisplay = document.getElementById('balanceDisplay');
 
-            // Details / Payment
+            const depositOverlay = document.getElementById('depositOverlay');
+            const closeDepositBtn = document.getElementById('closeDepositBtn');
+            const depositAmount = document.getElementById('depositAmount');
+            const depositSubmitBtn = document.getElementById('depositSubmitBtn');
+            const depositError = document.getElementById('depositError');
+
+            const trackingOverlay = document.getElementById('trackingOverlay');
+            const closeTrackingBtn = document.getElementById('closeTrackingBtn');
+            const trackingContent = document.getElementById('trackingContent');
+
             const detailsOverlay = document.getElementById('detailsOverlay');
             const closeDetailsBtn = document.getElementById('closeDetailsBtn');
             const detailsEmail = document.getElementById('detailsEmail');
@@ -1729,7 +1827,6 @@
             const paymentError = document.getElementById('paymentError');
             const paymentOptions = document.querySelectorAll('.payment-options button');
 
-            // Payment Details overlay
             const paymentDetailsOverlay = document.getElementById('paymentDetailsOverlay');
             const closePaymentDetails = document.getElementById('closePaymentDetails');
             const paymentIcon = document.getElementById('paymentIcon');
@@ -1743,29 +1840,25 @@
             const verifyBtn = document.getElementById('verifyBtn');
             const verifyStatus = document.getElementById('verifyStatus');
 
-            // QR
             const qrCodeImg = document.getElementById('qrCodeImg');
             const qrInput = document.getElementById('qrInput');
 
-            // Promo modal
             const promoCodeInputModal = document.getElementById('promoCodeInputModal');
             const applyPromoModalBtn = document.getElementById('applyPromoModalBtn');
             const promoStatusModal = document.getElementById('promoStatusModal');
 
-            // Countdown
             const countdownTimer = document.getElementById('countdownTimer');
-
-            // Others
             const thumbImg = document.getElementById('thumbnailImg');
             const thumbInput = document.getElementById('thumbInput');
             const waitingOverlay = document.getElementById('waitingOverlay');
             const toast = document.getElementById('toast');
-            const notifyBtn = document.getElementById('notifyBtn');
 
             // ========== STATE ==========
             let isLoginMode = true;
             let pendingEnrollPkg = null;
             let promoActive = false;
+            let countdownInterval = null;
+            let remainingSeconds = 168 * 3600;
 
             // ========== PAYMENT GATEWAY DATA ==========
             const gatewayData = {
@@ -1836,9 +1929,12 @@
                 if (user) {
                     userGreeting.innerHTML = `👋 স্বাগতম, <strong>${user.email}</strong>`;
                     logoutBtn.classList.remove('hidden');
+                    const balance = user.balance || 0;
+                    balanceDisplay.textContent = balance.toLocaleString();
                 } else {
                     userGreeting.innerHTML = '👋 অতিথি';
                     logoutBtn.classList.add('hidden');
+                    balanceDisplay.textContent = '০';
                 }
             }
 
@@ -1848,9 +1944,39 @@
                 setTimeout(() => toast.classList.add('hidden'), 3500);
             }
 
-            // ========== COUNTDOWN — ALWAYS EXPIRED ==========
-            // Timer is hardcoded to 00:00:00; no countdown logic needed.
-            // The HTML already shows ০০:০০:০০ with .expired class.
+            // ========== COUNTDOWN ==========
+            function startCountdown() {
+                const saved = localStorage.getItem('countdown_remaining_168');
+                if (saved) {
+                    const parsed = parseInt(saved, 10);
+                    if (!isNaN(parsed) && parsed > 0) remainingSeconds = parsed;
+                }
+                updateCountdownDisplay();
+                if (countdownInterval) clearInterval(countdownInterval);
+                countdownInterval = setInterval(function() {
+                    remainingSeconds--;
+                    if (remainingSeconds <= 0) {
+                        remainingSeconds = 0;
+                        clearInterval(countdownInterval);
+                        countdownInterval = null;
+                        countdownTimer.textContent = 'সময় শেষ';
+                        countdownTimer.classList.add('expired');
+                        localStorage.removeItem('countdown_remaining_168');
+                        return;
+                    }
+                    updateCountdownDisplay();
+                    localStorage.setItem('countdown_remaining_168', remainingSeconds);
+                }, 1000);
+            }
+
+            function updateCountdownDisplay() {
+                const hrs = Math.floor(remainingSeconds / 3600);
+                const mins = Math.floor((remainingSeconds % 3600) / 60);
+                const secs = remainingSeconds % 60;
+                countdownTimer.textContent =
+                    `${String(hrs).padStart(3, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                countdownTimer.classList.remove('expired');
+            }
 
             // ========== RENDER COURSES ==========
             function renderCourses() {
@@ -2027,6 +2153,8 @@
                     }
                     const loginTime = Date.now();
                     users[email].lastLogin = loginTime;
+                    if (typeof users[email].balance !== 'number') users[email].balance = 0;
+                    if (!users[email].purchases) users[email].purchases = [];
                     saveUsers(users);
                     saveSession(email, loginTime);
                     updateUserBar();
@@ -2045,7 +2173,9 @@
                     users[email] = {
                         password: password,
                         createdAt: Date.now(),
-                        lastLogin: Date.now()
+                        lastLogin: Date.now(),
+                        balance: 0,
+                        purchases: []
                     };
                     saveUsers(users);
                     const loginTime = Date.now();
@@ -2095,11 +2225,174 @@
                 qrInput.value = '';
             });
 
+            // ===== DEPOSIT =====
+            document.getElementById('depositBtn').addEventListener('click', function() {
+                const user = getCurrentUser();
+                if (!user) {
+                    openAuth('login', function() {
+                        document.getElementById('depositBtn').click();
+                    });
+                    return;
+                }
+                depositAmount.value = '';
+                depositError.textContent = '';
+                depositOverlay.classList.add('active');
+            });
+
+            closeDepositBtn.addEventListener('click', function() {
+                depositOverlay.classList.remove('active');
+            });
+            depositOverlay.addEventListener('click', function(e) {
+                if (e.target === depositOverlay) depositOverlay.classList.remove('active');
+            });
+
+            depositSubmitBtn.addEventListener('click', function() {
+                const amount = parseInt(depositAmount.value.trim(), 10);
+                if (!amount || amount <= 0) {
+                    depositError.textContent = '⚠️ সঠিক পরিমাণ লিখুন (১ এর বেশি)।';
+                    return;
+                }
+                const user = getCurrentUser();
+                if (!user) {
+                    depositError.textContent = '❌ আপনি লগইন নেই।';
+                    return;
+                }
+                const users = getUsers();
+                users[user.email].balance = (users[user.email].balance || 0) + amount;
+                saveUsers(users);
+                updateUserBar();
+                depositOverlay.classList.remove('active');
+                showToast(`💰 ${amount} টাকা ডিপোজিট হয়েছে!`);
+            });
+
+            // ================================================================
+            // ========== TRACKING — DETAILED COURSE CARDS =====================
+            // ================================================================
+            document.getElementById('trackBtn').addEventListener('click', function() {
+                const user = getCurrentUser();
+                if (!user) {
+                    openAuth('login', function() {
+                        document.getElementById('trackBtn').click();
+                    });
+                    return;
+                }
+                renderTracking(user);
+                trackingOverlay.classList.add('active');
+            });
+
+            closeTrackingBtn.addEventListener('click', function() {
+                trackingOverlay.classList.remove('active');
+            });
+            trackingOverlay.addEventListener('click', function(e) {
+                if (e.target === trackingOverlay) trackingOverlay.classList.remove('active');
+            });
+
+            function renderTracking(user) {
+                const purchases = user.purchases || [];
+                if (purchases.length === 0) {
+                    trackingContent.innerHTML = `
+                        <div class="tracking-empty">
+                            <span class="empty-icon">📭</span>
+                            আপনি এখনো কোনো কোর্স কেনেননি।
+                            <br><span style="font-size:0.85rem;color:#4a5a6a;">একটি কোর্স এনরোল করুন এবং এখানে বিস্তারিত দেখুন।</span>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = `<div class="tracking-cards">`;
+                purchases.forEach((p, index) => {
+                    // Try to find the course in courseData by id
+                    let course = courseData.find(c => c.id === p.courseId);
+                    // If not found, use stored data or fallback
+                    const courseName = p.courseName || (course ? course.name : 'অজানা কোর্স');
+                    const description = p.desc || (course ? course.desc : 'বিবরণ পাওয়া যায়নি');
+                    const chapters = p.chapters || (course ? course.chapters : []);
+                    const price = p.price || (course ? course.price : 0);
+                    const purchaseDate = new Date(p.purchaseDate).toLocaleDateString('bn-BD', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    const statusClass = `status-${p.status}`;
+                    const statusLabel = p.status.charAt(0).toUpperCase() + p.status.slice(1);
+
+                    let chapterHtml = '';
+                    if (chapters && chapters.length) {
+                        chapterHtml = `
+                            <div class="tracking-chapters">
+                                <strong>📚 পাঠসমূহ (${chapters.length}টি)</strong>
+                                <ul>
+                                    ${chapters.map(ch => `<li>${ch}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `;
+                    }
+
+                    html += `
+                        <div class="tracking-card" data-purchase-index="${index}">
+                            <div class="tracking-card-header">
+                                <h3>${courseName}</h3>
+                                <span class="tracking-date">📅 ${purchaseDate}</span>
+                            </div>
+                            <div class="tracking-card-body">
+                                <p class="tracking-desc">${description}</p>
+                                ${chapterHtml}
+                            </div>
+                            <div class="tracking-card-footer">
+                                <div class="tracking-price">
+                                    <span class="price-label">💰 মূল্য:</span> ৳ ${price.toLocaleString()}
+                                </div>
+                                <div class="tracking-status-group">
+                                    <span class="status-badge ${statusClass}">${statusLabel}</span>
+                                    <button class="tracking-change-btn" data-index="${index}">🔄 পরিবর্তন</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+                trackingContent.innerHTML = html;
+
+                // Attach status change event listeners
+                document.querySelectorAll('.tracking-change-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(this.dataset.index, 10);
+                        const userNow = getCurrentUser();
+                        if (!userNow) return;
+                        const users = getUsers();
+                        const purchase = users[userNow.email].purchases[idx];
+                        if (!purchase) return;
+                        const statuses = ['pending', 'running', 'complete', 'cancel'];
+                        let currentIdx = statuses.indexOf(purchase.status);
+                        if (currentIdx === -1) currentIdx = 0;
+                        const nextIdx = (currentIdx + 1) % statuses.length;
+                        purchase.status = statuses[nextIdx];
+                        // Also store the full course details if missing
+                        const course = courseData.find(c => c.id === purchase.courseId);
+                        if (course) {
+                            purchase.desc = course.desc;
+                            purchase.chapters = course.chapters;
+                            purchase.price = purchase.price || course.price;
+                        }
+                        saveUsers(users);
+                        renderTracking(getCurrentUser());
+                        showToast(`✅ স্ট্যাটাস পরিবর্তন: ${purchase.status}`);
+                    });
+                });
+            }
+
             // ===== DETAILS & PAYMENT =====
             function openDetailsModal(courseId) {
                 const user = getCurrentUser();
                 if (!user) {
                     openAuth('login', function() { openDetailsModal(courseId); });
+                    return;
+                }
+                const users = getUsers();
+                const purchased = users[user.email].purchases || [];
+                if (purchased.find(p => p.courseId === courseId)) {
+                    showToast('⚠️ আপনি ইতিমধ্যে এই কোর্সটি কিনেছেন!');
                     return;
                 }
                 pendingEnrollPkg = courseId;
@@ -2255,16 +2548,45 @@
                 verifyStatus.className = 'verify-status loading';
 
                 setTimeout(() => {
+                    const user = getCurrentUser();
+                    if (user) {
+                        const users = getUsers();
+                        const course = courseData.find(c => c.id === pendingEnrollPkg);
+                        if (course) {
+                            if (!users[user.email].purchases) users[user.email].purchases = [];
+                            const already = users[user.email].purchases.find(p => p.courseId === course.id);
+                            if (!already) {
+                                const paidAmount = promoActive && course.id === 1 ? 1550 : course.price;
+                                // Store FULL course details in the purchase
+                                users[user.email].purchases.push({
+                                    courseId: course.id,
+                                    courseName: course.name,
+                                    purchaseDate: Date.now(),
+                                    status: 'pending',
+                                    price: paidAmount,
+                                    desc: course.desc,
+                                    chapters: course.chapters,
+                                    oldPrice: course.oldPrice || null
+                                });
+                                // Update balance
+                                users[user.email].balance = (users[user.email].balance || 0) + paidAmount;
+                                saveUsers(users);
+                                updateUserBar();
+                            }
+                        }
+                    }
                     paymentDetailsOverlay.classList.remove('active');
                     verifyBtn.disabled = false;
                     verifyBtn.innerHTML = '🔍 Verify & Complete';
                     verifyStatus.textContent = '';
                     verifyStatus.className = 'verify-status';
+                    const courseName = courseData.find(c => c.id === pendingEnrollPkg)?.name || 'কোর্স';
+                    pendingEnrollPkg = null;
 
                     waitingOverlay.classList.add('active');
                     setTimeout(() => {
                         waitingOverlay.classList.remove('active');
-                        showToast(`🎉 পেমেন্ট সফল! কোর্স মেটেরিয়াল ইমেইলে পাঠানো হবে।`);
+                        showToast(`🎉 পেমেন্ট সফল! "${courseName}" আপনার তালিকায় যুক্ত হয়েছে।`);
                     }, 5000);
                 }, 2000);
             });
@@ -2282,20 +2604,14 @@
                     openAuth('login', function() { handleEnroll(pkgId); });
                     return;
                 }
-                openDetailsModal(pkgId);
-            }
-
-            // ===== NOTIFY BUTTON =====
-            notifyBtn.addEventListener('click', function() {
-                const user = getCurrentUser();
-                if (!user) {
-                    openAuth('login', function() {
-                        showToast('✅ নোটিফিকেশন চালু হয়েছে!');
-                    });
+                const users = getUsers();
+                const purchased = users[user.email].purchases || [];
+                if (purchased.find(p => p.courseId === pkgId)) {
+                    showToast('⚠️ আপনি ইতিমধ্যে এই কোর্সটি কিনেছেন!');
                     return;
                 }
-                showToast('🔔 আপনি নোটিফিকেশন পাবেন!');
-            });
+                openDetailsModal(pkgId);
+            }
 
             // ===== INIT =====
             applyPromoBtn.addEventListener('click', applyPromo);
@@ -2310,8 +2626,7 @@
 
             renderCourses();
             updateUserBar();
-
-            // No countdown start — timer is already at 00:00:00 in HTML
+            startCountdown();
 
             if (promoInput.value.trim().length > 0) {
                 applyPromo();
