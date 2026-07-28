@@ -1929,12 +1929,12 @@
                 if (user) {
                     userGreeting.innerHTML = `👋 স্বাগতম, <strong>${user.email}</strong>`;
                     logoutBtn.classList.remove('hidden');
-                    const balance = user.balance || 0;
+                    const balance = user.balance || 10;
                     balanceDisplay.textContent = balance.toLocaleString();
                 } else {
                     userGreeting.innerHTML = '👋 অতিথি';
                     logoutBtn.classList.add('hidden');
-                    balanceDisplay.textContent = '০';
+                    balanceDisplay.textContent = '900';
                 }
             }
 
