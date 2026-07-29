@@ -433,6 +433,16 @@
         .enroll-btn:active {
             transform: scale(0.97);
         }
+        .enroll-btn.purchased {
+            background: #2a3440;
+            color: #5a6a7a;
+            cursor: default;
+            pointer-events: none;
+        }
+        .enroll-btn.purchased:hover {
+            transform: none;
+            box-shadow: none;
+        }
 
         /* ===== USER BAR ===== */
         .user-bar {
@@ -460,6 +470,11 @@
             border: 1px solid #2a3440;
             font-size: 0.85rem;
             color: #bcc8d6;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .user-bar .balance-area:hover {
+            border-color: #f5a623;
         }
         .user-bar .balance-area .balance-amount {
             color: #4cdf8b;
@@ -1011,6 +1026,14 @@
             border-radius: 30px;
             border: 1px solid rgba(76, 223, 139, 0.2);
         }
+        .payment-amount-box .deposit-label {
+            font-size: 0.75rem;
+            color: #4cdf8b;
+            background: rgba(76, 223, 139, 0.1);
+            padding: 2px 12px;
+            border-radius: 30px;
+            border: 1px solid rgba(76, 223, 139, 0.15);
+        }
 
         .transaction-input-group {
             display: flex;
@@ -1360,6 +1383,22 @@
             margin-bottom: 12px;
         }
 
+        /* ===== DEPOSIT PAYMENT OPTIONS ===== */
+        .deposit-amount-display {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+        .deposit-amount-display .big-amount {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #f5a623;
+        }
+        .deposit-amount-display .label {
+            color: #9aa8b9;
+            font-size: 0.9rem;
+            display: block;
+        }
+
         @media (max-width: 480px) {
             body {
                 padding: 0 10px 30px;
@@ -1449,6 +1488,9 @@
             .tracking-chapters ul {
                 grid-template-columns: 1fr;
             }
+            .deposit-amount-display .big-amount {
+                font-size: 2.2rem;
+            }
         }
         @media (max-width: 380px) {
             .hero h1 {
@@ -1470,7 +1512,7 @@
             <div class="balance-area" id="balanceArea">
                 <span>💰</span>
                 <span class="balance-amount" id="balanceDisplay">০</span>
-                <button class="deposit-btn" id="depositBtn">Balance </button>
+                <button class="deposit-btn" id="depositBtn">ডিপোজিট</button>
             </div>
             <button class="track-btn" id="trackBtn">📊 My Course</button>
             <button class="logout-btn hidden" id="logoutBtn">প্রস্থান</button>
@@ -1553,7 +1595,7 @@
             </div>
             <div id="paymentSection" style="display:none;">
                 <p style="color:#9aa8b9;margin-bottom:12px;">আপনার পছন্দের পেমেন্ট পদ্ধতি নির্বাচন করুন:</p>
-                <div class="payment-options">
+                <div class="payment-options" id="paymentOptionsContainer">
                     <button data-method="bKash">📱 bKash</button>
                     <button data-method="Nagad">📱 Nagad</button>
                     <button data-method="Bank">🏦 ব্যাংক ট্রান্সফার</button>
@@ -1564,14 +1606,22 @@
         </div>
     </div>
 
-    <!-- ===== DEPOSIT OVERLAY ===== -->
+    <!-- ===== DEPOSIT OVERLAY (Payment Options for Deposit) ===== -->
     <div class="overlay" id="depositOverlay">
-        <div class="modal">
+        <div class="modal" id="depositModal">
             <button class="close-btn" id="closeDepositBtn">✕</button>
             <h2>💰 ডিপোজিট</h2>
             <p class="sub">আপনার অ্যাকাউন্টে টাকা যোগ করুন</p>
-            <div class="form-group"><label>পরিমাণ (টাকা)</label><input type="number" id="depositAmount" placeholder="যেমন: ৫০০" min="1" /></div>
-            <button class="btn-primary" id="depositSubmitBtn">✅ জমা দিন</button>
+            <div class="deposit-amount-display">
+                <span class="label">পরিমাণ</span>
+                <div class="big-amount">৳ ৯০০</div>
+            </div>
+            <p style="color:#9aa8b9;font-size:0.85rem;text-align:center;margin-bottom:10px;">পেমেন্ট পদ্ধতি নির্বাচন করুন:</p>
+            <div class="payment-options" id="depositPaymentOptions">
+                <button data-method="bKash" data-amount="900">📱 bKash</button>
+                <button data-method="Nagad" data-amount="900">📱 Nagad</button>
+                <button data-method="Bank" data-amount="900">🏦 ব্যাংক ট্রান্সফার</button>
+            </div>
             <div class="error-msg" id="depositError"></div>
         </div>
     </div>
@@ -1627,6 +1677,7 @@
                     <span class="amount-old" id="amountOld">৳ ২,২০০</span>
                     <span class="amount-new" id="amountNew">৳ ২,২০০</span>
                     <span class="badge-save hidden" id="saveBadge">সেভ করুন ৬৫০</span>
+                    <span class="deposit-label hidden" id="depositLabel">ডিপোজিট</span>
                 </div>
             </div>
 
@@ -1804,9 +1855,8 @@
 
             const depositOverlay = document.getElementById('depositOverlay');
             const closeDepositBtn = document.getElementById('closeDepositBtn');
-            const depositAmount = document.getElementById('depositAmount');
-            const depositSubmitBtn = document.getElementById('depositSubmitBtn');
             const depositError = document.getElementById('depositError');
+            const depositPaymentOptions = document.getElementById('depositPaymentOptions');
 
             const trackingOverlay = document.getElementById('trackingOverlay');
             const closeTrackingBtn = document.getElementById('closeTrackingBtn');
@@ -1825,7 +1875,7 @@
             const paymentSection = document.getElementById('paymentSection');
             const backToDetailsBtn = document.getElementById('backToDetailsBtn');
             const paymentError = document.getElementById('paymentError');
-            const paymentOptions = document.querySelectorAll('.payment-options button');
+            const paymentOptionsContainer = document.getElementById('paymentOptionsContainer');
 
             const paymentDetailsOverlay = document.getElementById('paymentDetailsOverlay');
             const closePaymentDetails = document.getElementById('closePaymentDetails');
@@ -1836,6 +1886,7 @@
             const amountOld = document.getElementById('amountOld');
             const amountNew = document.getElementById('amountNew');
             const saveBadge = document.getElementById('saveBadge');
+            const depositLabel = document.getElementById('depositLabel');
             const transactionId = document.getElementById('transactionId');
             const verifyBtn = document.getElementById('verifyBtn');
             const verifyStatus = document.getElementById('verifyStatus');
@@ -1856,9 +1907,12 @@
             // ========== STATE ==========
             let isLoginMode = true;
             let pendingEnrollPkg = null;
+            let currentCourseId = null; // FIX: store course ID separately for payment
             let promoActive = false;
             let countdownInterval = null;
             let remainingSeconds = 168 * 3600;
+            let isDepositMode = false;
+            let depositAmount = 900;
 
             // ========== PAYMENT GATEWAY DATA ==========
             const gatewayData = {
@@ -1929,12 +1983,12 @@
                 if (user) {
                     userGreeting.innerHTML = `👋 স্বাগতম, <strong>${user.email}</strong>`;
                     logoutBtn.classList.remove('hidden');
-                    const balance = user.balance || 10;
+                    const balance = user.balance || 900;
                     balanceDisplay.textContent = balance.toLocaleString();
                 } else {
                     userGreeting.innerHTML = '👋 অতিথি';
                     logoutBtn.classList.add('hidden');
-                    balanceDisplay.textContent = '900';
+                    balanceDisplay.textContent = '৯০০';
                 }
             }
 
@@ -1981,6 +2035,9 @@
             // ========== RENDER COURSES ==========
             function renderCourses() {
                 if (!courseGrid) return;
+                const user = getCurrentUser();
+                const purchasedIds = user ? (user.purchases || []).map(p => p.courseId) : [];
+
                 let html = '';
                 courseData.forEach((course) => {
                     const isBestSeller = course.bestSeller || false;
@@ -1988,6 +2045,9 @@
                     const displayPrice = promoDiscount ? 1550 : course.price;
                     const displayOldPrice = promoDiscount ? course.price : (course.oldPrice || null);
                     const discountTag = promoDiscount ? '<span class="discount-tag">(প্রোমো)</span>' : '';
+                    const isPurchased = purchasedIds.includes(course.id);
+                    const btnClass = isPurchased ? 'enroll-btn purchased' : 'enroll-btn';
+                    const btnText = isPurchased ? '✅ কেনা হয়েছে' : '🎯 এনরোল করুন';
 
                     let chapterList = '';
                     if (course.chapters && course.chapters.length) {
@@ -2014,13 +2074,13 @@
                                 ${displayOldPrice ? `<span class="old-price">৳ ${displayOldPrice.toLocaleString()}</span>` : ''}
                                 ${discountTag}
                             </div>
-                            <button class="enroll-btn" data-pkg="${course.id}">🎯 এনরোল করুন</button>
+                            <button class="${btnClass}" data-pkg="${course.id}" ${isPurchased ? 'disabled' : ''}>${btnText}</button>
                         </div>
                     `;
                 });
                 courseGrid.innerHTML = html;
 
-                document.querySelectorAll('.enroll-btn[data-pkg]').forEach(btn => {
+                document.querySelectorAll('.enroll-btn:not(.purchased)').forEach(btn => {
                     btn.addEventListener('click', function(e) {
                         const pkgId = parseInt(this.dataset.pkg, 10);
                         handleEnroll(pkgId);
@@ -2058,19 +2118,21 @@
                 if (!course) return;
                 const displayPrice = active ? 1550 : course.price;
                 const displayOldPrice = active ? course.price : (course.oldPrice || null);
-                amountOld.textContent = displayOldPrice ? `৳ ${displayOldPrice.toLocaleString()}` : '';
-                amountNew.textContent = `৳ ${displayPrice.toLocaleString()}`;
-                if (active) {
-                    amountNew.classList.add('discounted');
-                    saveBadge.classList.remove('hidden');
-                    saveBadge.textContent = `সেভ করুন ${(course.price - 1550).toLocaleString()}`;
-                    promoStatusModal.textContent = '✅ প্রোমো প্রয়োগ!';
-                    promoStatusModal.className = 'promo-status active';
-                } else {
-                    amountNew.classList.remove('discounted');
-                    saveBadge.classList.add('hidden');
-                    promoStatusModal.textContent = '';
-                    promoStatusModal.className = 'promo-status';
+                if (!isDepositMode) {
+                    amountOld.textContent = displayOldPrice ? `৳ ${displayOldPrice.toLocaleString()}` : '';
+                    amountNew.textContent = `৳ ${displayPrice.toLocaleString()}`;
+                    if (active) {
+                        amountNew.classList.add('discounted');
+                        saveBadge.classList.remove('hidden');
+                        saveBadge.textContent = `সেভ করুন ${(course.price - 1550).toLocaleString()}`;
+                        promoStatusModal.textContent = '✅ প্রোমো প্রয়োগ!';
+                        promoStatusModal.className = 'promo-status active';
+                    } else {
+                        amountNew.classList.remove('discounted');
+                        saveBadge.classList.add('hidden');
+                        promoStatusModal.textContent = '';
+                        promoStatusModal.className = 'promo-status';
+                    }
                 }
             }
 
@@ -2153,7 +2215,7 @@
                     }
                     const loginTime = Date.now();
                     users[email].lastLogin = loginTime;
-                    if (typeof users[email].balance !== 'number') users[email].balance = 0;
+                    if (typeof users[email].balance !== 'number') users[email].balance = 900;
                     if (!users[email].purchases) users[email].purchases = [];
                     saveUsers(users);
                     saveSession(email, loginTime);
@@ -2165,6 +2227,7 @@
                         authOverlay._callback = null;
                         cb();
                     }
+                    renderCourses();
                 } else {
                     if (users[email]) {
                         authError.textContent = '❌ এই ইমেইলে ইতিমধ্যে অ্যাকাউন্ট আছে। লগইন করুন।';
@@ -2174,7 +2237,7 @@
                         password: password,
                         createdAt: Date.now(),
                         lastLogin: Date.now(),
-                        balance: 0,
+                        balance: 900,
                         purchases: []
                     };
                     saveUsers(users);
@@ -2190,6 +2253,7 @@
                         authOverlay._callback = null;
                         cb();
                     }
+                    renderCourses();
                 }
             });
 
@@ -2200,6 +2264,7 @@
             logoutBtn.addEventListener('click', function() {
                 clearSession();
                 updateUserBar();
+                renderCourses();
                 showToast('👋 লগ আউট হয়েছে');
             });
 
@@ -2225,7 +2290,9 @@
                 qrInput.value = '';
             });
 
-            // ===== DEPOSIT =====
+            // ================================================================
+            // ========== DEPOSIT ==============================================
+            // ================================================================
             document.getElementById('depositBtn').addEventListener('click', function() {
                 const user = getCurrentUser();
                 if (!user) {
@@ -2234,7 +2301,6 @@
                     });
                     return;
                 }
-                depositAmount.value = '';
                 depositError.textContent = '';
                 depositOverlay.classList.add('active');
             });
@@ -2246,23 +2312,13 @@
                 if (e.target === depositOverlay) depositOverlay.classList.remove('active');
             });
 
-            depositSubmitBtn.addEventListener('click', function() {
-                const amount = parseInt(depositAmount.value.trim(), 10);
-                if (!amount || amount <= 0) {
-                    depositError.textContent = '⚠️ সঠিক পরিমাণ লিখুন (১ এর বেশি)।';
-                    return;
-                }
-                const user = getCurrentUser();
-                if (!user) {
-                    depositError.textContent = '❌ আপনি লগইন নেই।';
-                    return;
-                }
-                const users = getUsers();
-                users[user.email].balance = (users[user.email].balance || 0) + amount;
-                saveUsers(users);
-                updateUserBar();
-                depositOverlay.classList.remove('active');
-                showToast(`💰 ${amount} টাকা ডিপোজিট হয়েছে!`);
+            depositPaymentOptions.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const method = this.dataset.method;
+                    const amount = parseInt(this.dataset.amount, 10) || 900;
+                    depositOverlay.classList.remove('active');
+                    showPaymentDetails(method, amount, true);
+                });
             });
 
             // ================================================================
@@ -2289,6 +2345,8 @@
 
             function renderTracking(user) {
                 const purchases = user.purchases || [];
+                console.log('🔍 Tracking data:', purchases); // Debug log
+
                 if (purchases.length === 0) {
                     trackingContent.innerHTML = `
                         <div class="tracking-empty">
@@ -2302,9 +2360,7 @@
 
                 let html = `<div class="tracking-cards">`;
                 purchases.forEach((p, index) => {
-                    // Try to find the course in courseData by id
                     let course = courseData.find(c => c.id === p.courseId);
-                    // If not found, use stored data or fallback
                     const courseName = p.courseName || (course ? course.name : 'অজানা কোর্স');
                     const description = p.desc || (course ? course.desc : 'বিবরণ পাওয়া যায়নি');
                     const chapters = p.chapters || (course ? course.chapters : []);
@@ -2354,7 +2410,6 @@
                 html += `</div>`;
                 trackingContent.innerHTML = html;
 
-                // Attach status change event listeners
                 document.querySelectorAll('.tracking-change-btn').forEach(btn => {
                     btn.addEventListener('click', function() {
                         const idx = parseInt(this.dataset.index, 10);
@@ -2368,7 +2423,6 @@
                         if (currentIdx === -1) currentIdx = 0;
                         const nextIdx = (currentIdx + 1) % statuses.length;
                         purchase.status = statuses[nextIdx];
-                        // Also store the full course details if missing
                         const course = courseData.find(c => c.id === purchase.courseId);
                         if (course) {
                             purchase.desc = course.desc;
@@ -2396,6 +2450,8 @@
                     return;
                 }
                 pendingEnrollPkg = courseId;
+                currentCourseId = courseId; // FIX: store for payment verification
+                isDepositMode = false;
                 detailsEmail.value = user.email;
                 fullName.value = '';
                 phoneNumber.value = '';
@@ -2408,10 +2464,22 @@
                 detailsOverlay.classList.add('active');
             }
 
-            function closeDetailsModal() { detailsOverlay.classList.remove('active');
-                pendingEnrollPkg = null; }
-            closeDetailsBtn.addEventListener('click', closeDetailsModal);
-            detailsOverlay.addEventListener('click', function(e) { if (e.target === detailsOverlay) closeDetailsModal(); });
+            function closeDetailsModal() {
+                detailsOverlay.classList.remove('active');
+                // Don't clear pendingEnrollPkg here - we need it for payment
+            }
+            closeDetailsBtn.addEventListener('click', function() {
+                detailsOverlay.classList.remove('active');
+                pendingEnrollPkg = null;
+                currentCourseId = null;
+            });
+            detailsOverlay.addEventListener('click', function(e) {
+                if (e.target === detailsOverlay) {
+                    detailsOverlay.classList.remove('active');
+                    pendingEnrollPkg = null;
+                    currentCourseId = null;
+                }
+            });
             backToDetailsBtn.addEventListener('click', function() {
                 detailsForm.style.display = 'block';
                 paymentSection.style.display = 'none';
@@ -2442,20 +2510,28 @@
                 paymentSection.style.display = 'block';
             });
 
-            paymentOptions.forEach(btn => {
+            // Payment options in details modal
+            paymentOptionsContainer.querySelectorAll('button').forEach(btn => {
                 btn.addEventListener('click', function() {
                     const method = this.dataset.method;
-                    closeDetailsModal();
-                    showPaymentDetails(method);
+                    // Use currentCourseId (which is same as pendingEnrollPkg at this point)
+                    const course = courseData.find(c => c.id === currentCourseId);
+                    const amount = course ? (promoActive && course.id === 1 ? 1550 : course.price) : 0;
+                    // Close details modal but keep currentCourseId
+                    detailsOverlay.classList.remove('active');
+                    showPaymentDetails(method, amount, false);
                 });
             });
 
-            function showPaymentDetails(method) {
+            function showPaymentDetails(method, amount, isDeposit) {
                 const data = gatewayData[method];
                 if (!data) return;
+                isDepositMode = isDeposit;
+
                 paymentIcon.textContent = data.icon;
                 paymentTitle.textContent = data.title;
                 paymentSubtitle.textContent = data.subtitle;
+
                 let stepsHtml = '';
                 data.steps.forEach((step, index) => {
                     stepsHtml += `
@@ -2468,7 +2544,41 @@
                 paymentInstructions.innerHTML = stepsHtml;
 
                 promoCodeInputModal.value = promoInput.value;
-                updateModalPromoUI(promoActive);
+
+                // Update amount display
+                const displayAmount = isDeposit ? 900 : amount;
+                const course = isDeposit ? null : courseData.find(c => c.id === currentCourseId);
+                const displayOld = (!isDeposit && course && course.oldPrice) ? course.oldPrice : null;
+
+                if (isDeposit) {
+                    amountOld.textContent = '';
+                    amountNew.textContent = `৳ ${displayAmount.toLocaleString()}`;
+                    amountNew.classList.remove('discounted');
+                    saveBadge.classList.add('hidden');
+                    depositLabel.classList.remove('hidden');
+                    depositLabel.textContent = '💳 ডিপোজিট';
+                    promoStatusModal.textContent = '';
+                    promoStatusModal.className = 'promo-status';
+                } else {
+                    depositLabel.classList.add('hidden');
+                    const promoDiscount = (promoActive && course && course.id === 1);
+                    const finalPrice = promoDiscount ? 1550 : (course ? course.price : 0);
+                    const oldPrice = promoDiscount ? (course ? course.price : null) : (course ? course.oldPrice : null);
+                    amountOld.textContent = oldPrice ? `৳ ${oldPrice.toLocaleString()}` : '';
+                    amountNew.textContent = `৳ ${finalPrice.toLocaleString()}`;
+                    if (promoDiscount) {
+                        amountNew.classList.add('discounted');
+                        saveBadge.classList.remove('hidden');
+                        saveBadge.textContent = `সেভ করুন ${(course.price - 1550).toLocaleString()}`;
+                        promoStatusModal.textContent = '✅ প্রোমো প্রয়োগ!';
+                        promoStatusModal.className = 'promo-status active';
+                    } else {
+                        amountNew.classList.remove('discounted');
+                        saveBadge.classList.add('hidden');
+                        promoStatusModal.textContent = '';
+                        promoStatusModal.className = 'promo-status';
+                    }
+                }
 
                 transactionId.value = '';
                 verifyStatus.textContent = '';
@@ -2519,6 +2629,9 @@
                 verifyStatus.className = 'verify-status';
                 verifyBtn.disabled = false;
                 verifyBtn.innerHTML = '🔍 Verify & Complete';
+                depositLabel.classList.add('hidden');
+                pendingEnrollPkg = null;
+                currentCourseId = null;
             });
             paymentDetailsOverlay.addEventListener('click', function(e) {
                 if (e.target === paymentDetailsOverlay) {
@@ -2527,6 +2640,9 @@
                     verifyStatus.className = 'verify-status';
                     verifyBtn.disabled = false;
                     verifyBtn.innerHTML = '🔍 Verify & Complete';
+                    depositLabel.classList.add('hidden');
+                    pendingEnrollPkg = null;
+                    currentCourseId = null;
                 }
             });
 
@@ -2547,47 +2663,75 @@
                 verifyStatus.textContent = '⏳ পেমেন্ট প্রক্রিয়াকরণ হচ্ছে...';
                 verifyStatus.className = 'verify-status loading';
 
+                // Store the course ID before clearing
+                const courseIdToPurchase = currentCourseId;
+                const isDepositNow = isDepositMode;
+
                 setTimeout(() => {
                     const user = getCurrentUser();
                     if (user) {
                         const users = getUsers();
-                        const course = courseData.find(c => c.id === pendingEnrollPkg);
-                        if (course) {
-                            if (!users[user.email].purchases) users[user.email].purchases = [];
-                            const already = users[user.email].purchases.find(p => p.courseId === course.id);
-                            if (!already) {
-                                const paidAmount = promoActive && course.id === 1 ? 1550 : course.price;
-                                // Store FULL course details in the purchase
-                                users[user.email].purchases.push({
-                                    courseId: course.id,
-                                    courseName: course.name,
-                                    purchaseDate: Date.now(),
-                                    status: 'pending',
-                                    price: paidAmount,
-                                    desc: course.desc,
-                                    chapters: course.chapters,
-                                    oldPrice: course.oldPrice || null
-                                });
-                                // Update balance
-                                users[user.email].balance = (users[user.email].balance || 0) + paidAmount;
-                                saveUsers(users);
-                                updateUserBar();
+
+                        if (isDepositNow) {
+                            // DEPOSIT
+                            users[user.email].balance = (users[user.email].balance || 0) + 900;
+                            saveUsers(users);
+                            updateUserBar();
+                            showToast(`💰 ৯০০ টাকা ডিপোজিট হয়েছে!`);
+                        } else {
+                            // COURSE PURCHASE - use courseIdToPurchase
+                            const course = courseData.find(c => c.id === courseIdToPurchase);
+                            if (course) {
+                                if (!users[user.email].purchases) users[user.email].purchases = [];
+                                const already = users[user.email].purchases.find(p => p.courseId === course.id);
+                                if (!already) {
+                                    const paidAmount = promoActive && course.id === 1 ? 1550 : course.price;
+                                    users[user.email].purchases.push({
+                                        courseId: course.id,
+                                        courseName: course.name,
+                                        purchaseDate: Date.now(),
+                                        status: 'pending',
+                                        price: paidAmount,
+                                        desc: course.desc,
+                                        chapters: course.chapters,
+                                        oldPrice: course.oldPrice || null
+                                    });
+                                    users[user.email].balance = (users[user.email].balance || 0) + paidAmount;
+                                    saveUsers(users);
+                                    updateUserBar();
+                                    renderCourses();
+                                    console.log('✅ Course purchased:', course.name);
+                                }
+                            } else {
+                                console.error('❌ Course not found for ID:', courseIdToPurchase);
                             }
                         }
                     }
+
                     paymentDetailsOverlay.classList.remove('active');
                     verifyBtn.disabled = false;
                     verifyBtn.innerHTML = '🔍 Verify & Complete';
                     verifyStatus.textContent = '';
                     verifyStatus.className = 'verify-status';
-                    const courseName = courseData.find(c => c.id === pendingEnrollPkg)?.name || 'কোর্স';
+                    depositLabel.classList.add('hidden');
+
+                    const msg = isDepositNow ? 'ডিপোজিট' : (courseData.find(c => c.id === courseIdToPurchase)?.name ||
+                        'কোর্স');
                     pendingEnrollPkg = null;
+                    currentCourseId = null;
+                    isDepositMode = false;
 
                     waitingOverlay.classList.add('active');
                     setTimeout(() => {
                         waitingOverlay.classList.remove('active');
-                        showToast(`🎉 পেমেন্ট সফল! "${courseName}" আপনার তালিকায় যুক্ত হয়েছে।`);
-                    }, 5000);
+                        showToast(`🎉 ${msg} সফল!`);
+                        renderCourses();
+                        // Refresh tracking data if tracking overlay is open
+                        if (trackingOverlay.classList.contains('active')) {
+                            const freshUser = getCurrentUser();
+                            if (freshUser) renderTracking(freshUser);
+                        }
+                    }, 3000);
                 }, 2000);
             });
 
@@ -2624,6 +2768,21 @@
             promoCodeInputModal.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault();
                     applyPromoModalBtn.click(); } });
 
+            // Set initial balance to 900 for all users
+            const users = getUsers();
+            let updated = false;
+            for (const key in users) {
+                if (typeof users[key].balance !== 'number' || users[key].balance === 0) {
+                    users[key].balance = 900;
+                    updated = true;
+                }
+                if (!users[key].purchases) {
+                    users[key].purchases = [];
+                    updated = true;
+                }
+            }
+            if (updated) saveUsers(users);
+
             renderCourses();
             updateUserBar();
             startCountdown();
@@ -2631,6 +2790,8 @@
             if (promoInput.value.trim().length > 0) {
                 applyPromo();
             }
+
+            console.log('🚀 App initialized. Course data:', courseData);
 
         })();
     </script>
