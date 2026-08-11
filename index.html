@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8" />
@@ -2042,7 +2042,7 @@
                 courseData.forEach((course) => {
                     const isBestSeller = course.bestSeller || false;
                     const promoDiscount = (promoActive && course.id === 1);
-                    const displayPrice = promoDiscount ? 1550 : course.price;
+                    const displayPrice = promoDiscount ? 1750 : course.price;
                     const displayOldPrice = promoDiscount ? course.price : (course.oldPrice || null);
                     const discountTag = promoDiscount ? '<span class="discount-tag">(প্রোমো)</span>' : '';
                     const isPurchased = purchasedIds.includes(course.id);
@@ -2116,7 +2116,7 @@
             function updateModalPromoUI(active) {
                 const course = courseData.find(c => c.id === 1);
                 if (!course) return;
-                const displayPrice = active ? 1550 : course.price;
+                const displayPrice = active ? 1750 : course.price;
                 const displayOldPrice = active ? course.price : (course.oldPrice || null);
                 if (!isDepositMode) {
                     amountOld.textContent = displayOldPrice ? `৳ ${displayOldPrice.toLocaleString()}` : '';
